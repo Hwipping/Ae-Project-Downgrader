@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Project Downgrader — Convert After Effects .aep to CC 2023</title>
+  <meta
+    name="description"
+    content="Downgrade Adobe After Effects (.aep) project files to CC 2023–2026 directly in your browser. 100% local processing with zero server uploads."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Decorative Neo-Brutalism shapes -->
+    <span class="deco deco-square" aria-hidden="true"></span>
+    <span class="deco deco-diamond" aria-hidden="true"></span>
+    <span class="deco deco-star" aria-hidden="true">✦</span>
+    <span class="deco deco-dot" aria-hidden="true"></span>
+
+    <header class="hero">
+      <div class="hero-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M4 19h16" />
+        </svg>
+      </div>
+      <h1>AE Project Downgrader</h1>
+      <p class="hero-subtitle">
+        Downgrade After Effects (<code>.aep</code>) files to CC 2023 &mdash; 100% in your browser
+      </p>
+      <div class="pill-row">
+        <span class="pill pill-white">100% Local</span>
+        <span class="pill pill-lavender">No Upload</span>
+        <span class="pill pill-mint">CC 2023&ndash;2026</span>
+        <span class="pill pill-yellow">Zero Server</span>
+      </div>
+    </header>
+
+    <main class="steps-stack">
+      <!-- STEP 1: UPLOAD -->
+      <section id="step-1" class="step-card is-active" aria-labelledby="step-1-title">
+        <div class="step-head">
+          <div class="step-title-group">
+            <span class="step-num bg-coral">01</span>
+            <h2 id="step-1-title">Upload Project</h2>
+          </div>
+          <span id="step-1-status" class="status-tag bg-yellow">Waiting for file</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop .aep file here or browse">
+          <input id="file-input" type="file" accept=".aep" hidden />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <polyline points="9 15 12 12 15 15" />
+            </svg>
+          </div>
+          <p class="dropzone-title">Drag &amp; drop your <code>.aep</code> file here</p>
+          <p class="dropzone-sub">Supports After Effects CC 2023 &ndash; 2027+ binary projects</p>
+          <button id="browse-btn" type="button" class="btn btn-coral">
+            Choose .aep File
+          </button>
+        </div>
+
+        <div id="file-summary" class="file-summary" hidden>
+          <div class="file-summary-top">
+            <div class="file-meta">
+              <span id="file-name" class="file-name">project.aep</span>
+              <span id="file-size" class="mono-chip">0 KB</span>
+            </div>
+            <button id="change-file-btn" type="button" class="btn btn-sm btn-white">
+              Change File
+            </button>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span class="spec-label">Detected Version</span>
+              <strong id="detected-version" class="spec-value">&mdash;</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">Format / Build</span>
+              <strong id="detected-format" class="spec-value mono">&mdash;</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">RIFX Chunks</span>
+              <strong id="detected-chunks" class="spec-value mono">&mdash;</strong>
+            </div>
+          </div>
+
+          <div id="inspect-banner" class="banner" hidden></div>
+          <ul id="warnings-list" class="warnings-list" hidden></ul>
+        </div>
+      </section>
+
+      <!-- STEP 2: CONVERT & DOWNGRADE -->
+      <section id="step-2" class="step-card is-locked" aria-labelledby="step-2-title">
+        <div class="step-head">
+          <div class="step-title-group">
+            <span class="step-num bg-lavender">02</span>
+            <h2 id="step-2-title">Convert &amp; Downgrade</h2>
+          </div>
+          <span id="step-2-status" class="status-tag bg-cream">Locked</span>
+        </div>
+
+        <div class="convert-body">
+          <div class="target-row">
+            <span class="target-label">Target Version</span>
+            <div id="target-tabs" class="segmented-tabs" role="radiogroup" aria-label="Target After Effects version">
+              <button type="button" class="seg-tab is-selected" data-year="2023" aria-checked="true" role="radio">CC 2023</button>
+              <button type="button" class="seg-tab" data-year="2024" aria-checked="false" role="radio">CC 2024</button>
+              <button type="button" class="seg-tab" data-year="2025" aria-checked="false" role="radio">CC 2025</button>
+              <button type="button" class="seg-tab" data-year="2026" aria-checked="false" role="radio">CC 2026</button>
+            </div>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span id="progress-label" class="progress-label">Ready to patch RIFX headers</span>
+              <span id="progress-pct" class="mono">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="convert-actions">
+            <button id="convert-btn" type="button" class="btn btn-lavender btn-lg" disabled>
+              Convert to CC 2023 &rarr;
+            </button>
+            <span class="auto-dl-note">Downloads automatically when finished</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: DOWNLOAD READY -->
+      <section id="step-3" class="step-card is-locked" aria-labelledby="step-3-title">
+        <div class="step-head">
+          <div class="step-title-group">
+            <span class="step-num bg-mint">03</span>
+            <h2 id="step-3-title">Download Ready</h2>
+          </div>
+          <span id="step-3-status" class="status-tag bg-cream">Pending</span>
+        </div>
+
+        <div id="download-placeholder" class="download-placeholder">
+          Complete Step 2 to generate your downgraded <code>.aep</code> file.
+        </div>
+
+        <div id="download-ready" class="download-ready" hidden>
+          <div class="success-row">
+            <span class="pill pill-mint">✓ Success!</span>
+            <span id="output-filename" class="output-filename mono">project_CC 2023(downgraded).aep</span>
+          </div>
+          <p id="patch-summary" class="patch-summary"></p>
+          <div class="download-actions">
+            <button id="download-again-btn" type="button" class="btn btn-yellow">
+              Download Again
+            </button>
+            <button id="reset-btn" type="button" class="btn btn-white">
+              Convert Another File
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Privacy:</strong> All binary parsing &amp; patching runs inside your browser. Files never leave your device.
+      </p>
+      <p>
+        <strong>Compatibility:</strong> Supports downgrading AE 2024&ndash;2027+ projects to CC 2023&ndash;2026. AE 2022 and older use a different layer struct and are not supported.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

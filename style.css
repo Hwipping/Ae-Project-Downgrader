@@ -357,6 +357,10 @@ code,
   gap: 12px;
 }
 
+.dropzone:not([hidden]) + .file-summary {
+  margin-top: 14px;
+}
+
 .file-summary-top {
   display: flex;
   flex-wrap: wrap;

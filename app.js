@@ -152,7 +152,7 @@ async function handleFile(file) {
 
   if (report.valid) {
     const yearLabel = report.inferredYear ? `AE ${report.inferredYear}` : "Legacy AE";
-    els.detectedVersion.textContent = `${yearLabel} (${formatDecodedVersion(report.decodedVersion)})`;
+    els.detectedVersion.textContent = `${yearLabel} · ${formatDecodedVersion(report.decodedVersion)}`;
     els.detectedFormat.textContent = `0x${report.formatMajor.toString(16).padStart(4, "0")} rev ${report.formatRev}`;
     els.detectedChunks.textContent = report.chunkCount.toLocaleString("en-US");
   } else {

@@ -19,7 +19,7 @@ const els = {
   fileSummary: document.getElementById("file-summary"),
   fileName: document.getElementById("file-name"),
   fileSize: document.getElementById("file-size"),
-  changeFileBtn: document.getElementById("change-file-btn"),
+  removeFileBtn: document.getElementById("remove-file-btn"),
 
   detectedVersion: document.getElementById("detected-version"),
   detectedFormat: document.getElementById("detected-format"),
@@ -38,8 +38,7 @@ const els = {
   downloadReady: document.getElementById("download-ready"),
   outputFilename: document.getElementById("output-filename"),
   patchSummary: document.getElementById("patch-summary"),
-  downloadAgainBtn: document.getElementById("download-again-btn"),
-  resetBtn: document.getElementById("reset-btn"),
+  downloadBtn: document.getElementById("download-btn"),
 };
 
 const state = {
@@ -245,12 +244,12 @@ async function runConvert() {
     state.downloadUrl = URL.createObjectURL(blob);
     state.downloadFilename = result.filename;
 
-    // Update Step 2 & Step 3 UI
+    // Update Step 2 & Step 3 UI (manual download on click)
     els.step2.className = "step-card is-complete";
     setStatusTag(els.step2Status, "Done", "bg-mint");
 
     els.step3.className = "step-card is-active";
-    setStatusTag(els.step3Status, "Downloaded", "bg-mint");
+    setStatusTag(els.step3Status, "Ready", "bg-mint");
     els.downloadPlaceholder.hidden = true;
     els.downloadReady.hidden = false;
     els.outputFilename.textContent = result.filename;
@@ -262,8 +261,6 @@ async function runConvert() {
       `${result.sourceReport.svapOffset !== null ? "svap updated · " : ""}` +
       `${result.xmpPatchedCount} XMP tag(s) updated · ` +
       `${result.verifiedReport.chunkCount.toLocaleString("en-US")} chunks verified.`;
-
-    triggerDownload(state.downloadUrl, result.filename);
   } catch (err) {
     setProgress(0, "Conversion failed");
     setStatusTag(els.step2Status, "Error", "bg-blush");
@@ -313,10 +310,7 @@ els.fileInput.addEventListener("change", () => {
   if (file) handleFile(file);
 });
 
-els.changeFileBtn.addEventListener("click", () => {
-  els.fileInput.value = "";
-  els.fileInput.click();
-});
+els.removeFileBtn.addEventListener("click", resetApp);
 
 for (const btn of els.targetTabs) {
   btn.addEventListener("click", () => {
@@ -333,12 +327,11 @@ for (const btn of els.targetTabs) {
 
 els.convertBtn.addEventListener("click", runConvert);
 
-els.downloadAgainBtn.addEventListener("click", () => {
+els.downloadBtn.addEventListener("click", () => {
   if (state.downloadUrl && state.downloadFilename) {
     triggerDownload(state.downloadUrl, state.downloadFilename);
+    setStatusTag(els.step3Status, "Downloaded", "bg-mint");
   }
 });
-
-els.resetBtn.addEventListener("click", resetApp);
 
 window.addEventListener("beforeunload", revokeDownloadUrl);

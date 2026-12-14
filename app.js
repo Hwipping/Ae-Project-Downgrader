@@ -39,6 +39,8 @@ const els = {
   outputFilename: document.getElementById("output-filename"),
   patchSummary: document.getElementById("patch-summary"),
   downloadBtn: document.getElementById("download-btn"),
+  clearBtn: document.getElementById("clear-btn"),
+  pageDropOverlay: document.getElementById("page-drop-overlay"),
 };
 
 const state = {
@@ -136,6 +138,8 @@ function resetApp() {
 async function handleFile(file) {
   if (!file) return;
   revokeDownloadUrl();
+  els.fileInput.value = "";
+  state.downloadFilename = null;
 
   const buffer = await file.arrayBuffer();
   const report = inspectAep(buffer);
@@ -289,21 +293,51 @@ els.dropzone.addEventListener("keydown", (e) => {
   }
 });
 
-els.dropzone.addEventListener("dragover", (e) => {
+function hasFiles(e) {
+  return Array.from(e.dataTransfer?.types || []).includes("Files");
+}
+
+let dragDepth = 0;
+
+function hideDropOverlay() {
+  dragDepth = 0;
+  els.pageDropOverlay.hidden = true;
+  els.dropzone.classList.remove("is-dragover");
+}
+
+window.addEventListener("dragenter", (e) => {
+  if (!hasFiles(e)) return;
   e.preventDefault();
+  dragDepth += 1;
+  els.pageDropOverlay.hidden = false;
   els.dropzone.classList.add("is-dragover");
 });
 
-els.dropzone.addEventListener("dragleave", () => {
-  els.dropzone.classList.remove("is-dragover");
+window.addEventListener("dragover", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
 });
 
-els.dropzone.addEventListener("drop", (e) => {
-  e.preventDefault();
-  els.dropzone.classList.remove("is-dragover");
-  const file = e.dataTransfer?.files?.[0];
-  if (file) handleFile(file);
+window.addEventListener("dragleave", (e) => {
+  if (!hasFiles(e)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) {
+    hideDropOverlay();
+  }
 });
+
+window.addEventListener("drop", (e) => {
+  e.preventDefault();
+  hideDropOverlay();
+  const file = e.dataTransfer?.files?.[0];
+  if (file) {
+    handleFile(file);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+window.addEventListener("blur", hideDropOverlay);
 
 els.fileInput.addEventListener("change", () => {
   const file = els.fileInput.files?.[0];
@@ -311,6 +345,7 @@ els.fileInput.addEventListener("change", () => {
 });
 
 els.removeFileBtn.addEventListener("click", resetApp);
+els.clearBtn.addEventListener("click", resetApp);
 
 for (const btn of els.targetTabs) {
   btn.addEventListener("click", () => {

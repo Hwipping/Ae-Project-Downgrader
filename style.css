@@ -676,6 +676,54 @@ code,
   box-shadow: 1px 1px 0 var(--ink);
 }
 
+/* Full-Page Drag & Drop Overlay */
+.page-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(255, 248, 240, 0.88);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.page-drop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  padding: 36px 28px;
+  background: var(--bg-yellow);
+  border: 3px dashed var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.page-drop-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.page-drop-title code {
+  padding: 1px 6px;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.page-drop-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 @media (max-width: 640px) {
   .page-frame {
     margin: 10px;
